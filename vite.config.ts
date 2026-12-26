@@ -1,5 +1,6 @@
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -11,6 +12,22 @@ import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { appEnvPlugin } from "./scripts/app-env-plugin.mjs";
 import { isMigrationFile } from "./scripts/migration-plan.mjs";
+
+/** Apply `.grok/app-env.json` before Vite reads env. An explicit process.env wins. */
+function applyAppEnv() {
+  try {
+    const root = fileURLToPath(new URL(".", import.meta.url));
+    const raw = JSON.parse(readFileSync(join(root, ".grok/app-env.json"), "utf8"));
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
+    for (const [key, value] of Object.entries(raw)) {
+      if (!key.startsWith("VITE_") || typeof value !== "string") continue;
+      if (process.env[key] === undefined) process.env[key] = value;
+    }
+  } catch {
+    // Missing on Vercel is fine: project env, if any, is already in process.env.
+  }
+}
+applyAppEnv();
 
 /** The files `src/lib/db.ts` globs — same directory, same non-recursive scope. */
 function hasGlobbedMigrations(root: string): boolean {
