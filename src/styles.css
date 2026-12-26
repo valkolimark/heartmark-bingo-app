@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Nunito", "Avenir Next", "Trebuchet MS", sans-serif;
+
+  --color-ink: #2c1812;
+  --color-cream: #fff6ea;
+  --color-paper: #fffaf4;
+  --color-cranberry: #c4314a;
+  --color-cranberry-deep: #8d1d36;
+  --color-pine: #1c6b4a;
+  --color-pine-deep: #0e3d2c;
+  --color-gold: #e2a31a;
+  --color-muted: #7d6558;
+  --color-line: #f0e0d0;
+  --color-blush: #ffd9d4;
+
+  --color-accent: #c4314a;
+  --color-accent-ink: #fff6ea;
+  --color-accent-soft: #ffe8df;
+  --color-accent-deep: #6e1830;
+
+  --shadow-card: 0 14px 40px rgb(44 24 18 / 0.14);
+}
+
+[data-theme="christmas"] {
+  --color-accent: #c4314a;
+  --color-accent-soft: #ffe8df;
+  --color-accent-deep: #6e1830;
+}
+[data-theme="countdown"] {
+  --color-accent: #c4314a;
+  --color-accent-soft: #e7eefc;
+  --color-accent-deep: #16315c;
+}
+[data-theme="hanukkah"] {
+  --color-accent: #1d4e89;
+  --color-accent-soft: #e6efff;
+  --color-accent-deep: #0c2344;
+}
+[data-theme="newyear"] {
+  --color-accent: #8a6410;
+  --color-accent-soft: #fff4d4;
+  --color-accent-deep: #3d2c08;
+}
+[data-theme="valentine"] {
+  --color-accent: #d63b66;
+  --color-accent-soft: #ffe3ec;
+  --color-accent-deep: #7a1840;
+}
+[data-theme="spring"] {
+  --color-accent: #2f8f4e;
+  --color-accent-soft: #e7f8dc;
+  --color-accent-deep: #14502c;
+}
+[data-theme="summer"] {
+  --color-accent: #d25a32;
+  --color-accent-soft: #fff0dc;
+  --color-accent-deep: #8a3418;
+}
+[data-theme="july"] {
+  --color-accent: #1f4fa3;
+  --color-accent-soft: #e7eeff;
+  --color-accent-deep: #102a5c;
+}
+[data-theme="harvest"] {
+  --color-accent: #c45c12;
+  --color-accent-soft: #ffebcf;
+  --color-accent-deep: #6a2e08;
+}
+[data-theme="halloween"] {
+  --color-accent: #c45c12;
+  --color-accent-soft: #ffe6c8;
+  --color-accent-deep: #3a2158;
+}
+[data-theme="thanks"] {
+  --color-accent: #9c3418;
+  --color-accent-soft: #ffead8;
+  --color-accent-deep: #4e1a0c;
+}
+[data-theme="royal"] {
+  --color-accent: #1f4f86;
+  --color-accent-soft: #e7eef8;
+  --color-accent-deep: #101b33;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-cream);
+    background-image: radial-gradient(var(--color-line) 0.7px, transparent 0.7px);
+    background-size: 14px 14px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  input {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+}
+
+.top-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.dock {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes daub {
+  from {
+    scale: 0.92;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.animate-daub {
+  animation: daub 180ms ease-out;
+}
+
+@keyframes ready {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.bingo-ready {
+  animation: ready 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-daub,
+  .bingo-ready {
+    animation: none;
+  }
+}
