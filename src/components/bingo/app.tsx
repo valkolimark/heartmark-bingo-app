@@ -20,11 +20,11 @@ export function BingoApp() {
   useEffect(() => {
     const titles: Record<string, string> = {
       home: "Heartmark Bingo",
-      setup: "Deal a card \u00b7 Heartmark Bingo",
-      lobby: "Room \u00b7 Heartmark Bingo",
-      play: "Your card \u00b7 Heartmark Bingo",
-      podium: "Podium \u00b7 Heartmark Bingo",
-      rewards: "Rewards \u00b7 Heartmark Bingo",
+      setup: "Deal a card · Heartmark Bingo",
+      lobby: "Room · Heartmark Bingo",
+      play: "Your card · Heartmark Bingo",
+      podium: "Podium · Heartmark Bingo",
+      rewards: "Rewards · Heartmark Bingo",
     };
     document.title = titles[screen] ?? "Heartmark Bingo";
   }, [screen]);
